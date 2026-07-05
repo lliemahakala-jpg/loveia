@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Ia ❤️</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #ffe3ec, #ffb3c6);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow: hidden; color: #4a0e17;
+        }
+        .container {
+            text-align: center; background: rgba(255, 255, 255, 0.95);
+            padding: 30px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(217, 4, 41, 0.2);
+            max-width: 360px; width: 90%; min-height: 480px;
+            display: flex; flex-direction: column;
+            justify-content: space-between; align-items: center; position: relative;
+        }
+        
+        /* KODE KARAKTER LUCU GENERASI BARU */
+        .character-box {
+            width: 130px; height: 130px; background: #fff;
+            border-radius: 50%; display: flex; justify-content: center;
+            align-items: center; font-size: 75px; position: relative;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+            border: 4px solid #ff8fab;
+        }
+        
+        /* Animasi Karakter */
+        .bounce { animation: bounceAnim 2s infinite ease-in-out; }
+        .shake { animation: shakeAnim 0.6s infinite ease-in-out; }
+        .spin { animation: spinAnim 3s infinite linear; }
+        .shy { animation: shyAnim 2s infinite ease-in-out; }
+
+        @keyframes bounceAnim {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+        @keyframes shakeAnim {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        @keyframes spinAnim {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        @keyframes shyAnim {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.95) translateY(5px); }
+        }
+
+        .text-box { font-size: 1.1rem; font-weight: 500; margin: 20px 0; line-height: 1.6; min-height: 120px; display: flex; align-items: center; justify-content: center; width: 100%; }
+        .puisi { font-style: italic; font-size: 0.95rem; color: #7209b7; line-height: 1.6; }
+        .puisi-title { font-weight: bold; display: block; margin-bottom: 12px; color: #d90429; font-size: 1.2rem; }
+        .btn-wrapper { position: relative; width: 100%; height: 60px; display: flex; justify-content: center; align-items: center; gap: 15px; }
+        
+        .btn {
+            background-color: #ff4d6d; color: white; border: none; padding: 12px 25px;
+            font-size: 1rem; border-radius: 20px; cursor: pointer; font-weight: bold;
+            transition: all 0.2s ease; box-shadow: 0 5px 10px rgba(255, 77, 109, 0.3);
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn:active { transform: scale(0.95); }
+        #btn-no { position: relative; background-color: #8d99ae; transition: all 0.1s ease; }
+        
+        .heart { position: absolute; color: #ff4d6d; font-size: 20px; animation: fall linear forwards; opacity: 0.8; z-index: -1; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN 1: Kucing Kangen -->
+    <div id="p1" class="container">
+        <div class="character-box bounce">🐱</div>
+        <div class="text-box">Halo Ia! Libur kuliah kali ini kerasa sepi banget ya? Di kampus UIN biasanya kita ketemu, sekarang cuma bisa mandangin layar HP... 🥺</div>
+        <div class="btn-wrapper"><button class="btn" onclick="nextPage(1, 2)">Ia kangen juga gak?</button></div>
+    </div>
+
+    <!-- HALAMAN 2: Panda Curiga (Tombol Kabur Sejajar Rapi) -->
+    <div id="p2" class="container hidden">
+        <div class="character-box shake">🐼</div>
+        <div class="text-box">Coba jujur, seberapa kangen Ia sekarang sama aku? Pilih di bawah!</div>
+        <div class="btn-wrapper" id="action-area">
+            <button class="btn" onclick="nextPage(2, 3)" style="z-index: 10;">Kangen Banget!</button>
+            <button class="btn" id="btn-no" onmouseover="moveButton()" onclick="moveButton()">Biasa Aja</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: Kucing Malu-Malu (Puisi) -->
+    <div id="p3" class="container hidden">
+        <div class="character-box shy">😽</div>
+        <div class="text-box">
+            <div class="puisi">
+                <span class="puisi-title">Cinta yang Menyeberang Kota</span>
+                "Jarak Serang dan rumahmu mungkin punya angka, Ia.<br>
+                Tapi rindu ini tidak pernah peduli seberapa jauh ia harus berkendara.<br>
+                Biarlah kota kita berbeda untuk sementara,<br>
+                Karena di hatiku, namamu tetap menjadi satu-satunya semesta."
+            </div>
+        </div>
+        <div class="btn-wrapper"><button class="btn" onclick="nextPage(3, 4)">Peluk Online 🤗</button></div>
+    </div>
+
+    <!-- HALAMAN 4: Kucing Senang (Hujan Love) -->
+    <div id="p4" class="container hidden">
+        <div class="character-box spin">😻</div>
+        <div class="text-box">Semangat liburannya ya, Ia! Jaga kesehatan kamu di sana. Sampai ketemu lagi di koridor kampus kita nanti. I miss you so much! ❤️</div>
+        <div class="btn-wrapper"><button class="btn" onclick="nextPage(4, 1)">Buka Lagi dari Awal</button></div>
+    </div>
+
+    <script>
+        function nextPage(current, next) {
+            document.getElementById('p' + current).classList.add('hidden');
+            document.getElementById('p' + next).classList.remove('hidden');
+            if(next === 4) { startHujanPudar(); } else { stopHujanPudar(); }
+        }
+
+        function moveButton() {
+            const btnNo = document.getElementById('btn-no');
+            const actionArea = document.getElementById('action-area');
+            
+            // Tombol otomatis lepas posisi aman dan melompat di area kotak putih
+            btnNo.style.position = 'absolute';
+            
+            const maxX = actionArea.clientWidth - btnNo.clientWidth;
+            const maxY = actionArea.clientHeight - btnNo.clientHeight;
+            
+            // Mengacak lokasi lompatan tombol "Biasa Aja"
+            const x = Math.random() * maxX;
+            const y = (Math.random() * 80) - 40; 
+            
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        let heartInterval;
+        function startHujanPudar() {
+            heartInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart'); heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 5000);
+            }, 300);
+        }
+        function stopHujanPudar() { clearInterval(heartInterval); }
+    </script>
+</body>
+</html>

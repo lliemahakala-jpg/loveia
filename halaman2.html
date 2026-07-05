@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jawab Jujur Ya Ia! 😜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <!-- Tautan animasi Lotso Mikir/Curiga yang baru -->
+            <img src="https://media.tenor.com/tC71WbeYp68AAAAi/lotso-toy-story.gif" alt="Lotso">
+        </div>
+        
+        <div class="text-box">
+            Coba jujur, seberapa kangen Ia sekarang sama aku? Pilih di bawah!
+        </div>
+
+        <div class="btn-wrapper" id="action-area">
+            <a href="halaman3.html" class="btn">Kangen Banget!</a>
+            <button class="btn" id="btn-no" onmouseover="moveButton()" onclick="moveButton()">Biasa Aja</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btnNo = document.getElementById('btn-no');
+            const actionArea = document.getElementById('action-area');
+            
+            const x = Math.random() * (actionArea.clientWidth - btnNo.clientWidth);
+            const y = (Math.random() * 80) - 40; 
+            
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>

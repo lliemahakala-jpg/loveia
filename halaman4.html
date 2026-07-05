@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See You Soon Ia! ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <!-- Tautan animasi Lotso Senang/Gembira yang baru -->
+            <img src="https://media.tenor.com/8N6-wV8gYm8AAAAi/lotso-hug.gif" alt="Lotso">
+        </div>
+        
+        <div class="text-box">
+            Semangat liburannya ya, Ia! Jaga kesehatan kamu di sana. Sampai ketemu lagi di koridor kampus kita nanti. I miss you so much! ❤️
+        </div>
+
+        <div class="btn-wrapper">
+            <a href="index.html" class="btn">Buka Lagi dari Awal</a>
+        </div>
+    </div>
+
+    <script>
+        setInterval(createHeart, 300);
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
